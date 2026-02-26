@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍜 MakanYuk • Marketplace Makanan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap');
+        
+        :root {
+            --primary: 249 115 22;
+        }
+        
+        .tail-container {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .logo-font {
+            font-family: 'Playfair Display', sans-serif;
+        }
+
+        .food-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .food-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        .category-pill {
+            transition: all 0.2s ease;
+        }
+        
+        .hero-bg {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.6)), url('https://picsum.photos/id/1015/1920/1080') center/cover no-repeat;
+        }
+
+        .modal {
+            animation: modalPop 0.3s ease forwards;
+        }
+        
+        @keyframes modalPop {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body class="tail-container bg-zinc-950 text-zinc-100">
+
+    <!-- LOGIN PAGE -->
+    <div id="login-page" class="min-h-screen flex items-center justify-center bg-zinc-950">
+        <div class="max-w-md w-full mx-auto p-8">
+            <!-- Logo + Title -->
+            <div class="text-center mb-10">
+                <div class="flex items-center justify-center gap-3 mb-4">
+                    <div class="w-16 h-16 bg-orange-500 rounded-2xl flex items-center justify-center text-4xl shadow-xl shadow-orange-500/30">
+                        🍜
+                    </div>
+                    <span class="logo-font text-5xl font-bold tracking-tighter text-white">MakanYuk</span>
+                </div>
+                <p class="text-zinc-400 text-lg">Marketplace makanan paling enak di kota kamu</p>
+            </div>
+
+            <div class="bg-zinc-900 rounded-3xl shadow-2xl p-8 border border-zinc-800">
+                <h2 class="text-3xl font-semibold text-center mb-8">Masuk ke akun kamu</h2>
+                
+                <div class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium text-zinc-400 mb-2">Email atau nomor HP</label>
+                        <input id="email" type="text" 
+                               class="w-full bg-zinc-800 border border-zinc-700 focus:border-orange-500 focus:ring-orange-500 rounded-2xl px-5 py-4 outline-none text-white"
+                               placeholder="contoh@email.com" value="demo@makanyuk.id">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-zinc-400 mb-2">Kata sandi</label>
+                        <input id="password" type="password" 
+                               class="w-full bg-zinc-800 border border-zinc-700 focus:border-orange-500 focus:ring-orange-500 rounded-2xl px-5 py-4 outline-none text-white"
+                               placeholder="••••••••" value="123456">
+                    </div>
+
+                    <div class="flex items-center justify-between text-sm">
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" class="w-4 h-4 accent-orange-500">
+                            <span class="text-zinc-400">Ingat saya</span>
+                        </label>
+                        <a href="#" onclick="alert('Fitur lupa password belum tersedia di demo ini 😊')" 
+                           class="text-orange-500 hover:text-orange-400">Lupa kata sandi?</a>
+                    </div>
+
+                    <button onclick="login()" 
+                            class="w-full bg-orange-500 hover:bg-orange-600 transition-all py-4 rounded-2xl font-semibold text-lg flex items-center justify-center gap-2">
+                        <i class="fas fa-sign-in-alt"></i>
+                        MASUK SEKARANG
+                    </button>
+
+                    <div class="text-center text-zinc-500 text-sm">
+                        Belum punya akun? 
+                        <a href="#" onclick="alert('Silakan daftar di aplikasi mobile kami ya! 🚀')" 
+                           class="text-orange-500 hover:underline">Daftar gratis</a>
+                    </div>
+                </div>
+
+                <!-- Demo hint -->
+                <div class="mt-8 bg-zinc-800 border border-dashed border-zinc-700 rounded-2xl p-4 text-center text-xs text-zinc-400">
+                    <i class="fas fa-info-circle"></i> Demo: klik "MASUK" saja (sudah terisi)
+                </div>
+            </div>
+
+            <div class="text-center mt-8 text-zinc-500 text-sm">
+                © 2026 MakanYuk • Semua hak dilindungi
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN APP -->
+    <div id="main-app" class="hidden min-h-screen bg-zinc-950">
+
+        <!-- NAVBAR -->
+        <nav class="bg-zinc-900 border-b border-zinc-800 fixed w-full z-50">
+            <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+                <!-- Logo -->
+                <div class="flex items-center gap-3">
+                    <div onclick="window.location.reload()" 
+                         class="w-10 h-10 bg-orange-500 rounded-2xl flex items-center justify-center text-3xl cursor-pointer">
+                        🍜
+                    </div>
+                    <div>
+                        <span class="logo-font text-3xl font-bold tracking-tighter">MakanYuk</span>
+                    </div>
+                </div>
+
+                <!-- Search -->
+                <div class="flex-1 max-w-xl mx-8">
+                    <div class="relative">
+                        <input id="search-input" 
+                               onkeyup="filterMenu()"
+                               type="text" 
+                               placeholder="Cari nasi goreng, sushi, atau martabak..."
+                               class="w-full bg-zinc-800 border border-zinc-700 focus:border-orange-500 rounded-full py-3 px-6 pl-12 outline-none text-sm">
+                        <i class="fas fa-search absolute left-5 top-1/2 -translate-y-1/2 text-zinc-500"></i>
+                    </div>
+                </div>
+
+                <!-- Right side -->
+                <div class="flex items-center gap-6">
+                    <button onclick="toggleLocation()" 
+                            class="flex items-center gap-2 text-sm hover:text-orange-400 transition-colors">
+                        <i class="fas fa-map-marker-alt text-orange-500"></i>
+                        <span id="current-location" class="font-medium">Jakarta Selatan</span>
+                    </button>
+
+                    <button onclick="showCart()" class="relative hover:scale-110 transition-transform">
+                        <i class="fas fa-shopping-cart text-2xl"></i>
+                        <span id="cart-count" 
+                              class="absolute -top-1 -right-1 bg-orange-500 text-white text-[10px] font-bold w-5 h-5 flex items-center justify-center rounded-full">
+                            0
+                        </span>
+                    </button>
+
+                    <div onclick="showProfileMenu()" class="w-9 h-9 bg-zinc-700 rounded-2xl overflow-hidden cursor-pointer border-2 border-orange-500">
+                        <img src="https://picsum.photos/id/64/128/128" alt="Profile" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Secondary nav -->
+            <div class="max-w-7xl mx-auto px-6 border-t border-zinc-800">
+                <div class="flex items-center gap-8 text-sm py-3 overflow-x-auto">
+                    <a onclick="filterByCategory('all')" class="category-pill active px-5 py-2 rounded-full bg-orange-500 text-white font-medium whitespace-nowrap cursor-pointer">Semua</a>
+                    <a onclick="filterByCategory('indonesia')" class="category-pill hover:bg-zinc-800 px-5 py-2 rounded-full font-medium whitespace-nowrap cursor-pointer">🇮🇩 Indonesia</a>
+                    <a onclick="filterByCategory('jepang')" class="category-pill hover:bg-zinc-800 px-5 py-2 rounded-full font-medium whitespace-nowrap cursor-pointer">🇯🇵 Jepang</a>
+                    <a onclick="filterByCategory('fastfood')" class="category-pill hover:bg-zinc-800 px-5 py-2 rounded-full font-medium whitespace-nowrap cursor-pointer">🍔 Fast Food</a>
+                    <a onclick="filterByCategory('italy')" class="category-pill hover:bg-zinc-800 px-5 py-2 rounded-full font-medium whitespace-nowrap cursor-pointer">🇮🇹 Italia</a>
+                    <a onclick="filterByCategory('minuman')" class="category-pill hover:bg-zinc-800 px-5 py-2 rounded-full font-medium whitespace-nowrap cursor-pointer">🥤 Minuman</a>
+                    <a onclick="filterByCategory('dessert')" class="category-pill hover:bg-zinc-800 px-5 py-2 rounded-full font-medium whitespace-nowrap cursor-pointer">🍰 Dessert</a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="pt-28 pb-12 max-w-7xl mx-auto px-6">
+
+            <!-- HERO -->
+            <div class="hero-bg h-96 rounded-3xl flex items-center relative overflow-hidden mb-12">
+                <div class="max-w-lg ml-12 text-white">
+                    <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-md px-6 py-2 rounded-full text-sm mb-4">
+                        <span class="bg-green-500 w-2 h-2 rounded-full animate-pulse"></span>
+                        Pengiriman 15–25 menit
+                    </div>
+                    <h1 class="text-6xl font-bold leading-none mb-4">Makanan enak,<br>langsung sampai!</h1>
+                    <p class="text-xl text-white/80 mb-8">Dari warung favorit sampai restoran bintang 5</p>
+                    <button onclick="document.getElementById('all-menu-section').scrollIntoView({ behavior: 'smooth' })" 
+                            class="bg-white text-zinc-900 px-8 py-4 rounded-2xl font-semibold flex items-center gap-3 hover:scale-105 transition-transform">
+                        <span>Lihat semua menu</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- RECOMMENDED -->
+            <div class="mb-16">
+                <div class="flex items-end justify-between mb-6">
+                    <h2 class="text-3xl font-semibold">Rekomendasi hari ini 🔥</h2>
+                    <a onclick="alert('Lihat semua rekomendasi dalam versi full app!')" 
+                       class="text-orange-500 flex items-center gap-2 text-sm font-medium cursor-pointer">
+                        Lihat semua <i class="fas fa-chevron-right"></i>
+                    </a>
+                </div>
+                
+                <div id="recommended" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-6">
+                    <!-- JS will fill this -->
+                </div>
+            </div>
+
+            <!-- ALL MENU -->
+            <div id="all-menu-section" class="mb-20">
+                <div class="flex items-center justify-between mb-6">
+                    <h2 class="text-3xl font-semibold">Semua Menu</h2>
+                    <div class="text-sm text-zinc-400 flex items-center gap-4">
+                        <span class="flex items-center gap-1">
+                            <i class="fas fa-sort"></i> Urutkan
+                        </span>
+                    </div>
+                </div>
+                
+                <div id="menu-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
+                    <!-- JS will fill this -->
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <footer class="bg-zinc-900 border-t border-zinc-800 py-12">
+            <div class="max-w-7xl mx-auto px-6 text-center text-zinc-500 text-sm">
+                <p>Made with ❤️ for demo purpose only • Single HTML file</p>
+                <p class="mt-2">© 2026 MakanYuk • Versi Demo Modern</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- CART MODAL -->
+    <div id="cart-modal" class="hidden fixed inset-0 bg-black/80 flex items-end md:items-center justify-center z-[100]">
+        <div class="bg-zinc-900 w-full max-w-lg md:rounded-3xl modal max-h-[90vh] overflow-hidden flex flex-col">
+            <!-- Header -->
+            <div class="px-6 py-5 border-b border-zinc-800 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <i class="fas fa-shopping-cart text-2xl"></i>
+                    <h3 class="text-2xl font-semibold">Keranjang Kamu</h3>
+                </div>
+                <button onclick="hideCart()" class="text-3xl leading-none text-zinc-400 hover:text-white">×</button>
+            </div>
+            
+            <!-- Items -->
+            <div id="cart-items" class="flex-1 overflow-auto p-6 space-y-6">
+                <!-- JS filled -->
+            </div>
+            
+            <!-- Total -->
+            <div class="p-6 border-t border-zinc-800">
+                <div class="flex justify-between text-lg mb-6">
+                    <span class="font-medium">Total</span>
+                    <span id="cart-total" class="font-semibold text-orange-500">Rp 0</span>
+                </div>
+                <button onclick="checkout()" 
+                        class="w-full bg-orange-500 hover:bg-orange-600 py-4 rounded-2xl font-semibold text-lg">
+                    Bayar Sekarang • COD / GoPay / OVO
+                </button>
+                <p class="text-center text-xs text-zinc-500 mt-4">Estimasi sampai 25 menit</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROFILE POPUP -->
+    <div id="profile-popup" class="hidden fixed top-20 right-6 bg-zinc-900 border border-zinc-700 rounded-3xl shadow-2xl w-80 z-[200]">
+        <div class="p-6">
+            <div class="flex gap-4 items-center">
+                <img src="https://picsum.photos/id/64/128/128" class="w-16 h-16 rounded-2xl">
+                <div>
+                    <p class="font-semibold text-lg">Budi Santoso</p>
+                    <p class="text-orange-400 text-sm">+62 812-3456-7890</p>
+                </div>
+            </div>
+        </div>
+        <div class="border-t border-zinc-700">
+            <a onclick="alert('Fitur profil akan dibuka di aplikasi mobile')" class="flex items-center gap-4 px-6 py-4 hover:bg-zinc-800 cursor-pointer">
+                <i class="fas fa-user w-6"></i>
+                <span>Profil Saya</span>
+            </a>
+            <a onclick="alert('Riwayat pesanan akan ditampilkan')" class="flex items-center gap-4 px-6 py-4 hover:bg-zinc-800 cursor-pointer">
+                <i class="fas fa-history w-6"></i>
+                <span>Riwayat Pesanan</span>
+            </a>
+            <a onclick="logout()" class="flex items-center gap-4 px-6 py-4 hover:bg-zinc-800 cursor-pointer text-red-400">
+                <i class="fas fa-sign-out-alt w-6"></i>
+                <span>Keluar</span>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Tailwind script already loaded via CDN
+        
+        // Sample menu data (15 items)
+        let menuData = [
+            {
+              id: 1,
+        name: "Nasi Goreng Spesial",
+        price: 28000,
+        rating: 4.9,
+        img: "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=800&q=80",  // Nasi goreng dengan telur mata sapi + ayam
+        category: "indonesia",
+        resto: "Warung Mpok Siti"
+            },
+            {
+               id: 2,
+        name: "Sushi Salmon Roll",
+        price: 45000,
+        rating: 4.8,
+        img: "https://images.unsplash.com/photo-1579584425555-c3ce17fd4351?auto=format&fit=crop&w=800&q=80",  // Salmon roll fresh
+        category: "jepang",
+        resto: "Sushi Zen"
+            },
+            {
+                id: 3,
+        name: "Cheeseburger Double",
+        price: 32000,
+        rating: 4.7,
+        img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80",  // Double cheeseburger klasik
+        category: "fastfood",
+        resto: "Burger Bangor"
+            },
+        {
+    id: 4,
+    name: "Pizza Margherita",
+    price: 65000,
+    rating: 4.6,
+    img: "https://bakingamoment.com/wp-content/uploads/2024/10/IMG_4192-Italian-pizza-Margherita-recipe.jpg",  // Slice autentik dengan basil segar & mozzarella meleleh
+    category: "italy",
+    resto: "Papa John's"
+            },
+            {
+               id: 5,
+    name: "Es Teh Manis Jumbo",
+    price: 12000,
+    rating: 4.9,
+    img: "https://c8.alamy.com/comp/2R487FH/two-glass-sweet-cold-ice-tea-or-es-teh-manis-on-wooden-table-fresh-summer-drink-concept-2R487FH.jpg",  // Gelas besar es teh manis klasik Indonesia dengan es batu melimpah
+    category: "minuman",
+    resto: "MinumYuk"
+            },
+            {
+                id: 6,
+    name: "Martabak Keju Coklat",
+    price: 38000,
+    rating: 5.0,
+    img: "https://thumbs.dreamstime.com/b/chocolate-cheese-martabak-indonesian-sweet-snack-isolated-close-up-piece-manis-generous-filling-melted-grated-403371561.jpg",  // Potongan martabak manis isi coklat + keju parut tebal
+    category: "indonesia",
+    resto: "Martabak Boss"
+            },
+            {
+                id: 7,
+    name: "Ramen Shoyu",
+    price: 52000,
+    rating: 4.8,
+    img: "https://miro.medium.com/v2/resize:fit:1400/1*lG9BT54TSszlwzYESjdizQ.png",  // Mangkuk shoyu ramen lengkap dengan chashu, telur setengah matang & nori
+    category: "jepang",
+    resto: "Ichiban Ramen"
+            },
+            {
+                id: 8,
+        name: "Fried Chicken Crispy",
+        price: 29000,
+        rating: 4.5,
+        img: "https://images.unsplash.com/photo-1562967916-eb82221dfb92?auto=format&fit=crop&w=800&q=80",
+        category: "fastfood",
+        resto: "KFC Express"
+            },
+            {
+               id: 9,
+    name: "Tiramisu Cake",
+    price: 35000,
+    rating: 4.9,
+    img: "https://static01.nyt.com/images/2017/04/05/dining/05COOKING-TIRAMISU1/05COOKING-TIRAMISU1-jumbo-v2.jpg",  // Potongan tiramisu klasik Italia dengan lapisan kopi & cocoa powder tebal
+    category: "dessert",
+    resto: "Cakes & Co"
+            },
+            {
+                id: 10,
+    name: "Mie Ayam Pangsit",
+    price: 22000,
+    rating: 4.7,
+    img: "https://c8.alamy.com/comp/2BKAJ02/indonesian-food-mie-ayam-noodles-with-chicken-and-served-with-meatballs-and-fried-wonton-pangsit-2BKAJ02.jpg",  // Mie ayam pangsit lengkap dengan bakso, sawi, pangsit goreng & ayam kecap
+    category: "indonesia",
+    resto: "Mie Ayam Legend"
+            },
+            {
+                id: 11,
+        name: "Matcha Latte",
+        price: 28000,
+        rating: 4.6,
+        img: "https://images.unsplash.com/photo-1517256064527-09c73fc73e38?auto=format&fit=crop&w=800&q=80",
+        category: "minuman",
+        resto: "Starbucks"
+            },
+            {
+                id: 12,
+        name: "Spaghetti Carbonara",
+        price: 48000,
+        rating: 4.8,
+        img: "https://images.unsplash.com/photo-1612874742237-6526221588e3?auto=format&fit=crop&w=800&q=80",
+        category: "italy",
+        resto: "Trattoria Italia"
+            },
+            {
+               id: 13,
+        name: "Sate Ayam Madura",
+        price: 32000,
+        rating: 5.0,
+        img: "https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=800&q=80",
+        category: "indonesia",
+        resto: "Sate Pak Kumis"
+            },
+            {
+               id: 14,
+        name: "Chocolate Lava Cake",
+        price: 42000,
+        rating: 4.9,
+        img: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=80",
+        category: "dessert",
+        resto: "The Dessert Lab"
+            },
+            {
+                id: 15,
+    name: "Takoyaki Original",
+    price: 25000,
+    rating: 4.7,
+    img: "https://sudachirecipes.com/wp-content/uploads/2025/08/takoyaki-new-6.jpg",  // Takoyaki panas dengan saus takoyaki, mayo, katsuobushi & aonori
+    category: "jepang",
+    resto: "Takoyaki Street"
+            }
+        ]
+
+        let cart = []
+
+        // Render menu cards
+        function renderMenu(filteredData) {
+            const container = document.getElementById('menu-grid')
+            container.innerHTML = ''
+            
+            filteredData.forEach(item => {
+                const card = document.createElement('div')
+                card.className = `food-card bg-zinc-900 rounded-3xl overflow-hidden border border-zinc-800`
+                card.innerHTML = `
+                    <div class="relative">
+                        <img src="${item.img}" class="w-full h-48 object-cover">
+                        <div class="absolute top-3 right-3 bg-black/70 text-white text-xs px-2 py-1 rounded-xl flex items-center gap-1">
+                            <i class="fas fa-star text-yellow-400"></i> ${item.rating}
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <div class="font-semibold text-lg leading-tight mb-1">${item.name}</div>
+                        <div class="text-zinc-400 text-sm">${item.resto}</div>
+                        <div class="flex justify-between items-end mt-6">
+                            <div>
+                                <span class="text-orange-400 font-bold text-2xl">Rp${item.price.toLocaleString('id-ID')}</span>
+                            </div>
+                            <button onclick="addToCart(${item.id}); event.stopImmediatePropagation()" 
+                                    class="bg-orange-500 hover:bg-orange-600 transition-colors text-white px-6 py-2 rounded-2xl text-sm font-semibold flex items-center gap-2">
+                                <i class="fas fa-plus"></i> Tambah
+                            </button>
+                        </div>
+                    </div>
+                `
+                container.appendChild(card)
+            })
+        }
+
+        // Render recommended (first 5)
+        function renderRecommended() {
+            const container = document.getElementById('recommended')
+            container.innerHTML = ''
+            
+            menuData.slice(0, 5).forEach(item => {
+                const div = document.createElement('div')
+                div.className = `food-card bg-zinc-900 rounded-3xl overflow-hidden cursor-pointer`
+                div.innerHTML = `
+                    <img src="${item.img}" class="w-full h-40 object-cover">
+                    <div class="p-4">
+                        <div class="font-medium text-base line-clamp-2">${item.name}</div>
+                        <div class="text-orange-400 text-sm font-bold mt-2">Rp${item.price.toLocaleString('id-ID')}</div>
+                    </div>
+                `
+                div.onclick = () => addToCart(item.id)
+                container.appendChild(div)
+            })
+        }
+
+        // Add to cart
+        function addToCart(id) {
+            const item = menuData.find(m => m.id === id)
+            if (!item) return
+            
+            const existing = cart.find(c => c.id === id)
+            if (existing) {
+                existing.qty++
+            } else {
+                cart.push({...item, qty: 1})
+            }
+            
+            updateCartCount()
+            showToast(`${item.name} ditambahkan ke keranjang!`)
+        }
+
+        function updateCartCount() {
+            let count = 0
+            cart.forEach(item => count += item.qty)
+            document.getElementById('cart-count').textContent = count
+        }
+
+        // Show cart modal
+        function showCart() {
+            if (cart.length === 0) {
+                showToast("Keranjang masih kosong 🛒", "info")
+                return
+            }
+            
+            const container = document.getElementById('cart-items')
+            container.innerHTML = ''
+            
+            let total = 0
+            
+            cart.forEach((item, index) => {
+                const subtotal = item.price * item.qty
+                total += subtotal
+                
+                const row = document.createElement('div')
+                row.className = "flex gap-4"
+                row.innerHTML = `
+                    <img src="${item.img}" class="w-20 h-20 object-cover rounded-2xl">
+                    <div class="flex-1">
+                        <div class="font-medium">${item.name}</div>
+                        <div class="text-sm text-zinc-400">${item.resto}</div>
+                        <div class="flex items-center justify-between mt-4">
+                            <div class="flex items-center border border-zinc-700 rounded-2xl">
+                                <button onclick="changeQty(${index}, -1)" class="px-3 py-1 text-xl leading-none">-</button>
+                                <span class="px-4 font-medium">${item.qty}</span>
+                                <button onclick="changeQty(${index}, 1)" class="px-3 py-1 text-xl leading-none">+</button>
+                            </div>
+                            <div class="text-right">
+                                <div class="font-semibold text-orange-400">Rp${subtotal.toLocaleString('id-ID')}</div>
+                                <button onclick="removeFromCart(${index})" class="text-red-400 text-xs mt-1">Hapus</button>
+                            </div>
+                        </div>
+                    </div>
+                `
+                container.appendChild(row)
+            })
+            
+            document.getElementById('cart-total').textContent = `Rp${total.toLocaleString('id-ID')}`
+            document.getElementById('cart-modal').classList.remove('hidden')
+            document.getElementById('cart-modal').classList.add('flex')
+        }
+
+        function hideCart() {
+            const modal = document.getElementById('cart-modal')
+            modal.classList.add('hidden')
+            modal.classList.remove('flex')
+        }
+
+        function changeQty(index, change) {
+            cart[index].qty += change
+            if (cart[index].qty < 1) cart.splice(index, 1)
+            showCart()
+            updateCartCount()
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1)
+            showCart()
+            updateCartCount()
+        }
+
+        function checkout() {
+            if (cart.length === 0) return
+            hideCart()
+            setTimeout(() => {
+                alert("🎉 Pesanan berhasil dibuat!\n\nNomor pesanan: MYK-20260226-7842\nEstimasi sampai: 25 menit\nTerima kasih telah berbelanja di MakanYuk ❤️")
+                cart = []
+                updateCartCount()
+            }, 400)
+        }
+
+        // Filter functions
+        function filterMenu() {
+            const keyword = document.getElementById('search-input').value.toLowerCase().trim()
+            
+            let filtered = menuData
+            
+            if (keyword !== '') {
+                filtered = menuData.filter(item => 
+                    item.name.toLowerCase().includes(keyword) ||
+                    item.resto.toLowerCase().includes(keyword)
+                )
+            }
+            
+            renderMenu(filtered)
+        }
+
+        function filterByCategory(cat) {
+            // Remove active class from all
+            document.querySelectorAll('.category-pill').forEach(el => {
+                el.classList.remove('active', 'bg-orange-500', 'text-white')
+                if (cat === 'all' && el.textContent === 'Semua') {
+                    el.classList.add('active', 'bg-orange-500', 'text-white')
+                }
+            })
+            
+            let filtered = menuData
+            
+            if (cat !== 'all') {
+                filtered = menuData.filter(item => item.category === cat)
+            }
+            
+            renderMenu(filtered)
+        }
+
+        // Simple toast
+        function showToast(message, type = "success") {
+            const toast = document.createElement('div')
+            toast.style.position = 'fixed'
+            toast.style.bottom = '24px'
+            toast.style.left = '50%'
+            toast.style.transform = 'translateX(-50%)'
+            toast.style.zIndex = '9999'
+            toast.style.padding = '14px 24px'
+            toast.style.borderRadius = '9999px'
+            toast.style.fontSize = '14px'
+            toast.style.boxShadow = '0 10px 15px -3px rgb(0 0 0 / 0.3)'
+            
+            if (type === "success") {
+                toast.style.backgroundColor = '#f97316'
+                toast.style.color = 'white'
+            } else {
+                toast.style.backgroundColor = '#27272a'
+                toast.style.color = '#a1a1aa'
+            }
+            
+            toast.textContent = message
+            document.body.appendChild(toast)
+            
+            setTimeout(() => {
+                toast.style.transition = 'all 0.3s'
+                toast.style.opacity = '0'
+                setTimeout(() => toast.remove(), 300)
+            }, 2800)
+        }
+
+        // Login simulation
+        function login() {
+            const email = document.getElementById('email').value
+            const pass = document.getElementById('password').value
+            
+            if (email.trim() === '' || pass.trim() === '') {
+                alert("Mohon isi email dan password!")
+                return
+            }
+            
+            // Fake loading
+            const btn = document.querySelector('#login-page button')
+            const originalText = btn.innerHTML
+            btn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Memproses...`
+            btn.disabled = true
+            
+            setTimeout(() => {
+                document.getElementById('login-page').classList.add('hidden')
+                document.getElementById('main-app').classList.remove('hidden')
+                
+                // Render everything
+                renderRecommended()
+                renderMenu(menuData)
+                updateCartCount()
+                
+                showToast("Selamat datang kembali, Budi! 👋")
+            }, 1200)
+        }
+
+        function logout() {
+            document.getElementById('profile-popup').classList.add('hidden')
+            document.getElementById('main-app').classList.add('hidden')
+            document.getElementById('login-page').classList.remove('hidden')
+            cart = []
+        }
+
+        function showProfileMenu() {
+            const popup = document.getElementById('profile-popup')
+            popup.classList.toggle('hidden')
+        }
+
+        function toggleLocation() {
+            const locs = ["Jakarta Selatan", "Bandung", "Surabaya", "Yogyakarta", "Medan"]
+            let current = document.getElementById('current-location').textContent
+            let idx = locs.indexOf(current)
+            document.getElementById('current-location').textContent = locs[(idx + 1) % locs.length]
+            showToast("Lokasi diubah ✅")
+        }
+
+        // Close profile when click outside
+        document.addEventListener('click', function(e) {
+            const popup = document.getElementById('profile-popup')
+            if (!e.target.closest('#profile-popup') && !e.target.closest('[onclick="showProfileMenu()"]')) {
+                popup.classList.add('hidden')
+            }
+        })
+
+        // Keyboard ESC for modals
+        document.addEventListener('keydown', function(e) {
+            if (e.key === "Escape") {
+                const cartModal = document.getElementById('cart-modal')
+                if (!cartModal.classList.contains('hidden')) hideCart()
+            }
+        })
+
+        // Auto focus search on load (after login)
+        // Initialization already handled in login()
+
+        // Make everything ready
+        console.log("%c✅ Website MakanYuk siap! Single HTML modern marketplace makanan.", "color:#f97316; font-size:13px")
+    </script>
+</body>
+</html>
